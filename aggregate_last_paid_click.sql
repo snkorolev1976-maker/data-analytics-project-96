@@ -30,19 +30,17 @@ ls AS (
         utm_campaign,
         COUNT(DISTINCT visitor_id) AS visitors_count,
         COUNT(DISTINCT lead_id) AS leads_count,
+        -- ИСПРАВЛЕННАЯ СТРОКА:
         COUNT(
             CASE
-                WHEN
-                    closing_reason = 'Успешно реализовано' OR status_id = 142
-                    THEN amount
-                ELSE 0
+                WHEN closing_reason = 'Успешно реализовано' OR status_id = 142
+                THEN lead_id
             END
         ) AS purchases_count,
         SUM(
             CASE
-                WHEN
-                    closing_reason = 'Успешно реализовано' OR status_id = 142
-                    THEN amount
+                WHEN closing_reason = 'Успешно реализовано' OR status_id = 142
+                THEN amount
                 ELSE 0
             END
         ) AS revenue
